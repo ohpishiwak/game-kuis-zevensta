@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>Misi Antariksa – Zevensta 07</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700&family=Unbounded:wght@600;800&display=swap">
+<style>
+:root{--void:#070b1f;--neb:#5b3df5;--sun:#ffb627;--mint:#5cf2c0;--pink:#ff5d8f;--ink:#eef0ff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:var(--void);color:var(--ink);font-family:Sora,system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:hidden;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0}
+#app{position:relative;z-index:1;max-width:720px;margin:0 auto;min-height:100%;display:flex;flex-direction:column;padding:12px 16px 18px;gap:10px}
+header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.brand{font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:.95rem}
+.badge{background:var(--sun);color:#3a2600;font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:.85rem;letter-spacing:.08em;text-transform:uppercase;padding:6px 14px;border-radius:99px;box-shadow:0 0 22px #ffb62766}.ov .badge{font-size:1.15rem;padding:9px 22px}
+.hud{display:flex;flex-wrap:wrap;gap:8px 14px;font-weight:700;font-size:.9rem;align-items:center}
+.hud small{opacity:.6;font-weight:400;margin-right:4px}
+.track{position:relative;height:30px;margin:2px 10px 0}
+.track::before{content:"";position:absolute;left:0;right:0;top:14px;height:3px;background:#2a2f5c;border-radius:3px}
+.dot{position:absolute;top:9px;width:13px;height:13px;margin-left:-6px;border-radius:50%;background:#2a2f5c}
+.dot.done{background:var(--mint)}
+#rocket{position:absolute;top:-2px;font-size:1.4rem;margin-left:-12px;transition:left .9s cubic-bezier(.5,0,.2,1);transform:rotate(45deg)}
+#stage{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:190px;gap:8px}
+#planet{position:relative;border-radius:50%;box-shadow:inset -14px -10px 28px #000a,0 0 50px #5b3df555;animation:in .5s}
+#planet.ring::after{content:"";position:absolute;left:-42%;right:-42%;top:38%;height:24%;border:5px solid #d9c38c;border-radius:50%;transform:rotate(-14deg);box-shadow:0 0 0 3px #b89a5a55}
+@keyframes in{from{transform:scale(.4);opacity:0}}
+#pname{font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:1.5rem}
+#bar{height:8px;border-radius:8px;background:#1b2050;overflow:hidden}
+#bar i{display:block;height:100%;width:100%;background:var(--mint);transform-origin:left;transition:background .3s}
+.q{font-size:1.1rem;font-weight:600;line-height:1.35;margin:4px 0 2px}
+#opts{display:grid;gap:9px}
+.opt{font:inherit;font-weight:600;text-align:left;color:var(--ink);background:#141a4a;border:2px solid #2c3380;border-radius:16px;padding:13px 15px;cursor:pointer;transition:transform .08s,background .2s}
+.opt:active{transform:scale(.98)}
+.opt:focus-visible,.go:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
+.opt.ok{background:#0f6b55;border-color:var(--mint)}
+.opt.no{background:#7a1f45;border-color:var(--pink)}
+.opt:disabled{cursor:default}
+#fb{display:none;background:#10163f;border-left:6px solid var(--sun);border-radius:14px;padding:12px 14px;line-height:1.45;font-size:.95rem}
+#fb.show{display:block}
+#fb b{display:block;margin-bottom:4px}
+.go{font:inherit;font-family:Unbounded,Sora,sans-serif;font-weight:800;border:0;border-radius:99px;background:var(--mint);color:#02281d;padding:14px 30px;font-size:1rem;cursor:pointer;margin-top:10px}
+.ov{position:fixed;inset:0;z-index:5;background:#050818f5;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:12px;padding:24px}
+.ov.hide{display:none}
+.ov h1{font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:clamp(1.8rem,7vw,2.9rem);line-height:1.05;margin:0}
+.ov p{margin:0;max-width:36ch;line-height:1.5;opacity:.88}
+.big{font-family:Unbounded,Sora,sans-serif;font-size:3rem;font-weight:800;color:var(--sun)}
+.orb{width:84px;height:84px;border-radius:50%;background:radial-gradient(circle at 30% 30%,#7fe0ff,#2a6bd6 55%,#0a1f55);box-shadow:0 0 40px #4aa8ff88}
+#fx{position:fixed;inset:0;pointer-events:none;z-index:9}
+.ll{font:inherit;font-weight:700;font-size:.8rem;border:2px solid var(--sun);background:transparent;color:var(--sun);border-radius:99px;padding:3px 12px;cursor:pointer}.ll:disabled{opacity:.35;cursor:default}
+.shk{animation:sh .4s}@keyframes sh{20%{transform:translateX(-10px)}50%{transform:translateX(10px)}80%{transform:translateX(-5px)}}
+.medal{width:130px;height:130px;border-radius:50%;display:grid;place-items:center;font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:3.4rem;color:#3a2600;border:7px solid #ffffff55;box-shadow:inset 0 -10px 18px #0004,0 0 60px var(--g);animation:mp .9s cubic-bezier(.3,1.6,.5,1)}
+.medal.gold{background:radial-gradient(circle at 30% 25%,#fff3b0,#ffc83d 45%,#b9780c);--g:#ffc83d}
+.medal.silver{background:radial-gradient(circle at 30% 25%,#fff,#cfd6e6 45%,#7b8499);--g:#cfd6e6}
+.medal.bronze{background:radial-gradient(circle at 30% 25%,#ffd9b0,#d98a4a 45%,#8a4a1a);--g:#d98a4a}
+.medal.none{background:radial-gradient(circle at 30% 25%,#9aa7ff,#5b3df5 55%,#2a1a8a);--g:#5b3df5;color:#fff}
+@keyframes mp{from{transform:scale(0) rotate(-200deg)}}
+.mlabel{font-family:Unbounded,Sora,sans-serif;font-weight:800;letter-spacing:.14em;color:var(--sun)}
+.mq{margin-top:auto;overflow:hidden;white-space:nowrap;border-top:2px solid #2a2f5c;padding-top:8px;font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:.8rem;color:var(--sun);letter-spacing:.12em}
+.mq span{display:inline-block;animation:mq 14s linear infinite}@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.mq span,.shk,.medal{animation:none}}
+.lv{z-index:6;justify-content:flex-start;align-items:stretch;text-align:left;overflow-y:auto;padding:16px 16px 110px}
+.lv .in{max-width:720px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:12px}
+.lv h1{font-size:clamp(1.6rem,6vw,2.3rem)}
+.lv h2{font-family:Unbounded,Sora,sans-serif;font-weight:800;font-size:1.1rem;margin:10px 0 0;color:var(--mint)}
+.gl{display:grid;gap:8px}
+.gc{background:#10163f;border-radius:14px;padding:11px 14px;line-height:1.45;font-size:.92rem}
+.gc b{color:var(--sun)}
+.pc{display:flex;gap:12px;align-items:center;background:#10163f;border-radius:18px;padding:14px;border:2px solid #2c3380}
+.pc .sp{flex:0 0 92px;display:grid;place-items:center}
+.mp{position:relative;display:block;border-radius:50%;box-shadow:inset -8px -6px 16px #000a}
+.mp.ring::after{content:"";position:absolute;left:-42%;right:-42%;top:38%;height:24%;border:3px solid #d9c38c;border-radius:50%;transform:rotate(-14deg)}
+.pc h3{margin:0;font-family:Unbounded,Sora,sans-serif;font-size:1.05rem}
+.pc .tg{display:inline-block;font-size:.7rem;font-weight:700;background:#2a2f5c;border-radius:99px;padding:2px 9px;margin:5px 4px 6px 0}
+.pc ul{margin:0;padding-left:18px;font-size:.88rem;line-height:1.5}
+.bar2{position:fixed;left:0;right:0;bottom:0;padding:26px 16px calc(12px + env(safe-area-inset-bottom,0px));background:linear-gradient(transparent,#050818 45%);display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.bar2 .go{margin-top:0;padding:12px 22px;font-size:.9rem}
+.go.alt{background:transparent;border:2px solid var(--mint);color:var(--mint)}
+@media (max-height:700px){#stage{min-height:150px}#pname{font-size:1.2rem}}
+@media (prefers-reduced-motion:reduce){#planet{animation:none}#rocket{transition:none}}
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas><canvas id="fx"></canvas>
+<div id="app">
+  <header>
+    <div class="brand">Misi Antariksa</div>
+    <span class="badge">Zevensta 07</span>
+  </header>
+  <div class="hud"><span><small>Skor</small><span id="sc">0</span></span><span><small>Oksigen</small><span id="ox">🫧🫧🫧</span></span><span><small>Beruntun</small><span id="st">0</span></span><span><small>Target</small><span id="tg">🥉 400</span></span><button class="ll" id="ll">50:50</button></div>
+  <div class="track" id="track"><span id="rocket">🚀</span></div>
+  <div id="stage"><div id="planet"></div><div id="pname"></div></div>
+  <div id="bar"><i id="fill"></i></div>
+  <div class="q" id="q"></div>
+  <div id="opts"></div>
+  <div id="fb"></div>
+  <div style="text-align:center"><button class="go" id="next" style="display:none">Lanjut ke planet berikutnya</button></div>
+  <div class="mq"><span>ZEVENSTA 07 ★ ZEVENSTA 07 ★ ZEVENSTA 07 ★ ZEVENSTA 07 ★ ZEVENSTA 07 ★ ZEVENSTA 07 ★ ZEVENSTA 07 ★ ZEVENSTA 07 ★ </span></div>
+</div>
+<div class="ov" id="start">
+  <span class="badge">Zevensta 07</span>
+  <h1>Misi Antariksa</h1>
+  <p>Terbang melewati 8 planet. Jawab 1 pertanyaan di tiap planet sebelum waktu habis. Salah atau telat, oksigenmu berkurang. Kamu punya 3.</p>
+  <button class="go alt" id="lb">📚 Belajar dulu</button>
+  <button class="go" id="go">Luncurkan roket</button>
+  <p style="font-size:.8rem;opacity:.6">Keyboard: tekan 1-4 untuk menjawab</p>
+</div>
+<div class="ov lv hide" id="learn"></div>
+<div class="ov hide" id="end">
+  <div class="medal none" id="medal">★</div><div class="mlabel" id="mlabel"></div>
+  <span class="badge">Zevensta 07</span>
+  <div class="big" id="fs">0</div>
+  <h1 id="rank"></h1>
+  <p id="msg"></p>
+  <p id="best" style="font-size:.85rem;opacity:.65"></p>
+  <button class="go" id="again">Terbang lagi</button>
+  <button class="go alt" id="lb2" style="margin-top:0">📚 Belajar lagi</button>
+</div>
+<script>
+(function(){
+var P=[
+{n:"Merkurius",s:64,c:"radial-gradient(circle at 30% 30%,#e3dccf,#8c8579 60%,#4d4a44)",q:"Merkurius adalah planet yang paling dekat dengan Matahari. Apa lagi yang istimewa darinya?",o:["Planet terkecil di tata surya","Planet terbesar di tata surya","Punya cincin yang indah","Ukurannya sama dengan Bumi"],e:"Merkurius planet terkecil dan terdekat Matahari. Satu tahunnya hanya 88 hari Bumi."},
+{n:"Venus",s:88,c:"radial-gradient(circle at 30% 30%,#fff0c2,#e0a94a 55%,#7a4a14)",q:"Venus justru lebih panas daripada Merkurius yang lebih dekat Matahari. Kenapa?",o:["Atmosfernya tebal dan menjebak panas","Posisinya paling dekat Matahari","Seluruh permukaannya lautan lava","Tidak punya atmosfer sama sekali"],e:"Atmosfer Venus penuh karbon dioksida, efek rumah kaca yang ekstrem. Itu peringatan nyata bagi Bumi soal gas rumah kaca."},
+{n:"Bumi",s:92,c:"radial-gradient(circle at 30% 30%,#9be7ff,#2a6bd6 50%,#1d7a3e 75%,#0a1f55)",q:"Apa yang membuat Bumi sangat spesial dibanding planet lain yang kita kenal?",o:["Satu-satunya yang diketahui punya kehidupan","Satu-satunya yang punya Bulan","Planet yang paling besar","Planet tanpa atmosfer"],e:"Sejauh ini hanya Bumi yang diketahui dihuni makhluk hidup. Tidak ada Planet B, jadi kita wajib menjaganya."},
+{n:"Mars",s:78,c:"radial-gradient(circle at 30% 30%,#ffb08a,#c1440e 55%,#55170a)",q:"Mars dijuluki Planet Merah. Warna itu berasal dari apa?",o:["Besi oksida (karat) di permukaannya","Lautan lava yang luas","Lumut berwarna merah","Pantulan cahaya Matahari saja"],e:"Debu dan batuan Mars kaya besi yang berkarat, sehingga tampak merah."},
+{n:"Jupiter",s:150,c:"linear-gradient(180deg,#e8c9a0 0 14%,#b9845a 14% 26%,#f1dcc0 26% 40%,#a8693f 40% 54%,#ead2b0 54% 70%,#b07a50 70% 84%,#e2c7a2 84%)",q:"Jupiter adalah raksasa gas. Seberapa besar dia?",o:["Terbesar, muat lebih dari 1.300 Bumi","Terdekat dengan Matahari","Hanya dua kali lebih besar dari Bumi","Planet paling dingin"],e:"Jupiter planet terbesar. Bintik Merah Raksasanya badai yang sudah berlangsung ratusan tahun."},
+{n:"Saturnus",s:110,ring:1,c:"linear-gradient(180deg,#f3e2b5 0 25%,#d8bd82 25% 50%,#efd9a4 50% 75%,#c9a96a 75%)",q:"Cincin Saturnus yang megah sebagian besar tersusun dari apa?",o:["Es dan bongkahan batu","Gas panas","Logam cair","Debu hitam saja"],e:"Cincin Saturnus adalah miliaran partikel es dan batu, dari sebutir debu sampai sebesar rumah."},
+{n:"Uranus",s:96,c:"radial-gradient(circle at 30% 30%,#d9fbff,#6fd0d9 55%,#1f6f78)",q:"Uranus punya keunikan dalam cara berputarnya. Apa itu?",o:["Berputar miring, seperti menggelinding","Berputar paling cepat di tata surya","Sama sekali tidak berputar","Berputar berlawanan dengan Matahari tiap hari"],e:"Sumbu Uranus miring sekitar 98 derajat, jadi ia berputar seperti bola yang menggelinding."},
+{n:"Neptunus",s:94,c:"radial-gradient(circle at 30% 30%,#8fb4ff,#2b4fd6 55%,#0e1d6b)",q:"Sejak Pluto jadi planet kerdil, planet mana yang paling jauh dari Matahari?",o:["Neptunus","Uranus","Saturnus","Mars"],e:"Neptunus butuh sekitar 165 tahun Bumi untuk mengelilingi Matahari satu kali. Pluto digolongkan planet kerdil sejak 2006."}
+];
+var X=[
+{q:"Kenapa Merkurius sangat dingin di malam hari padahal dekat Matahari?",o:["Hampir tidak punya atmosfer untuk menahan panas","Tertutup awan es yang tebal","Berputar terlalu cepat","Matahari mati di sana"],e:"Atmosfernya sangat tipis, jadi panas lepas ke angkasa. Siang sekitar 430°C, malam sekitar -180°C."},
+{q:"Venus punya keunikan dalam arah putarnya. Apa itu?",o:["Berputar mundur dibanding kebanyakan planet","Berputar paling cepat di tata surya","Tidak berputar sama sekali","Berputar tegak seperti gasing"],e:"Venus berputar mundur dan sangat lambat. Satu hari Venus lebih lama daripada satu tahunnya!"},
+{q:"Sekitar berapa persen permukaan Bumi tertutup air?",o:["Sekitar 71%","Sekitar 30%","Sekitar 50%","Sekitar 95%"],e:"Sekitar 71% permukaan Bumi adalah air, tapi air tawar yang bisa kita minum sangat sedikit. Hemat air itu penting!"},
+{q:"Gunung tertinggi di tata surya ada di Mars. Siapa namanya?",o:["Olympus Mons","Mauna Kea","Gunung Everest","Kilimanjaro"],e:"Olympus Mons tingginya sekitar 2,5 kali Gunung Everest. Itu gunung berapi raksasa."},
+{q:"Ganymede, bulan terbesar di tata surya, mengorbit planet apa?",o:["Jupiter","Saturnus","Mars","Bumi"],e:"Ganymede, bulan Jupiter, bahkan lebih besar daripada planet Merkurius."},
+{q:"Saturnus sangat ringan untuk ukurannya. Kalau ada kolam raksasa, apa yang terjadi?",o:["Ia mengapung, massa jenisnya lebih kecil dari air","Ia tenggelam paling cepat","Ia meleleh","Ia meledak"],e:"Massa jenis rata-rata Saturnus lebih kecil daripada air, jadi secara teori ia akan mengapung."},
+{q:"Uranus dan Neptunus digolongkan sebagai raksasa apa?",o:["Raksasa es","Raksasa gas murni","Raksasa batu","Raksasa api"],e:"Keduanya raksasa es yang kaya air, amonia, dan metana. Metana membuat warnanya kebiruan."},
+{q:"Neptunus memegang rekor apa di tata surya?",o:["Angin tercepat","Suhu terpanas","Hari terpanjang","Bulan terbanyak"],e:"Angin Neptunus bisa melebihi 2.000 km/jam, yang tercepat di tata surya."}
+];
+var $=function(i){return document.getElementById(i)};
+var st,tmr,best=0,order;
+try{best=+localStorage.getItem("ms07")||0}catch(e){}
+var track=$("track");
+P.forEach(function(p,i){var d=document.createElement("span");d.className="dot";d.style.left=(i/(P.length-1)*100)+"%";track.appendChild(d)});
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function hud(){$("sc").textContent=st.score;var sc=st.score;$("tg").textContent=sc<400?"🥉 400":sc<800?"🥈 800":sc<1300?"🥇 1300":"🥇 ✓";$("st").textContent=st.streak;var o="";for(var i=0;i<3;i++)o+=i<st.ox?"🫧":"✖";$("ox").textContent=o}
+function begin(){
+  st={i:0,score:0,ox:3,streak:0,locked:false,ll:false,qs:P.map(function(p,i){return Math.random()<.5?p:X[i]})};
+  $("start").classList.add("hide");$("end").classList.add("hide");
+  Array.prototype.forEach.call(track.querySelectorAll(".dot"),function(d){d.classList.remove("done")});
+  show();
+}
+function show(){
+  var p=P[st.i],qq=st.qs[st.i];st.locked=false;$("ll").disabled=!!st.ll;
+  var pl=$("planet");pl.style.animation="none";void pl.offsetWidth;pl.style.animation="";
+  pl.style.width=pl.style.height=p.s+"px";pl.style.background=p.c;pl.className=p.ring?"ring":"";
+  $("pname").textContent=p.n;$("q").textContent=qq.q;
+  $("rocket").style.left=(st.i/(P.length-1)*100)+"%";
+  $("fb").className="";$("next").style.display="none";
+  order=shuffle([0,1,2,3]);
+  var h=$("opts");h.innerHTML="";
+  order.forEach(function(k,n){
+    var b=document.createElement("button");b.className="opt";b.textContent=(n+1)+". "+qq.o[k];
+    b.onclick=function(){answer(n)};h.appendChild(b);
+  });
+  hud();timer();
+}
+function timer(){
+  clearInterval(tmr);var T=14,t0=performance.now(),f=$("fill");
+  f.style.background="var(--mint)";f.style.transform="scaleX(1)";
+  tmr=setInterval(function(){
+    var r=Math.max(0,1-(performance.now()-t0)/(T*1000));st.left=r;
+    f.style.transform="scaleX("+r+")";
+    if(r<.3)f.style.background="var(--pink)";
+    if(r<=0)answer(-1);
+  },60);
+}
+function answer(n){
+  if(st.locked)return;st.locked=true;clearInterval(tmr);
+  var qq=st.qs[st.i],btns=$("opts").children,right=order.indexOf(0),ok=n===right;
+  Array.prototype.forEach.call(btns,function(b){b.disabled=true});
+  btns[right].classList.add("ok");
+  var fb=$("fb");
+  if(ok){
+    st.streak++;var gain=100+Math.round(st.left*100)+st.streak*10;st.score+=gain;
+    fb.innerHTML="<b>Benar! +"+gain+" poin</b>"+qq.e;snd(1);boom(st.streak>2?90:45);
+  }else{
+    if(n>=0)btns[n].classList.add("no");
+    st.streak=0;st.ox--;
+    fb.innerHTML="<b>"+(n<0?"Waktu habis! Oksigen -1":"Belum tepat. Oksigen -1")+"</b>"+qq.e;snd(0);var sg=$("stage");sg.classList.remove("shk");void sg.offsetWidth;sg.classList.add("shk");
+  }
+  fb.className="show";hud();
+  Array.prototype.forEach.call(track.querySelectorAll(".dot"),function(d,i){if(i<=st.i&&(ok||i<st.i))d.classList.add("done")});
+  var nx=$("next");nx.textContent=(st.ox<=0)?"Lihat hasil":(st.i>=P.length-1?"Lihat hasil":"Lanjut ke planet berikutnya");nx.style.display="inline-block";
+  nx.focus({preventScroll:true});
+}
+function next(){
+  if(!st.locked)return;
+  if(st.ox<=0||st.i>=P.length-1){finish();return}
+  st.i++;show();
+}
+function finish(){
+  var s=st.score,crash=st.ox<=0&&st.i<P.length-1;
+  var r=s<500?"Kadet Antariksa":s<900?"Astronot":s<1300?"Komandan Misi":"Penjaga Galaksi";
+  var nb=s>best;if(nb){best=s;try{localStorage.setItem("ms07",String(s))}catch(e){}}
+  $("fs").textContent=s;$("rank").textContent=crash?"Oksigen habis!":r;
+  var m=s>=1300?["gold","1","MEDALI EMAS"]:s>=800?["silver","2","MEDALI PERAK"]:s>=400?["bronze","3","MEDALI PERUNGGU"]:["none","★","PESERTA HEBAT"];
+  var md=$("medal");md.className="medal";void md.offsetWidth;md.className="medal "+m[0];md.textContent=m[1];$("mlabel").textContent=m[2];
+  if(m[0]!=="none")setTimeout(function(){boom(m[0]==="gold"?200:110);snd(1)},350);
+  $("msg").textContent=(crash?"Misi berhenti di "+P[st.i].n+". Coba lagi, kamu pasti bisa. ":"Kamu sudah mengunjungi seluruh tata surya. ")+"Dari semua planet tadi, hanya Bumi yang jadi rumah kita. Yuk jaga bareng-bareng!";
+  $("best").textContent=nb?"Rekor baru di perangkat ini!":"Rekor terbaik: "+best;
+  $("end").classList.remove("hide");
+}
+var AC;function snd(ok){try{AC=AC||new (window.AudioContext||window.webkitAudioContext)();var t=AC.currentTime,o=AC.createOscillator(),g=AC.createGain();o.type=ok?"triangle":"sawtooth";o.frequency.setValueAtTime(ok?520:180,t);o.frequency.exponentialRampToValueAtTime(ok?980:90,t+.18);g.gain.setValueAtTime(.12,t);g.gain.exponentialRampToValueAtTime(.001,t+.3);o.connect(g);g.connect(AC.destination);o.start();o.stop(t+.3)}catch(e){}}
+var fx=$("fx"),fc=fx.getContext("2d"),C=[],cr=0;
+function boom(n){if(matchMedia("(prefers-reduced-motion:reduce)").matches)return;for(var i=0;i<n;i++)C.push({x:innerWidth/2,y:innerHeight*.45,vx:(Math.random()-.5)*15,vy:-Math.random()*14-3,r:Math.random()*5+3,c:["#ffb627","#5cf2c0","#ff5d8f","#7a6bff","#fff"][i%5],l:1});if(!cr){cr=1;requestAnimationFrame(cf)}}
+function cf(){fx.width=innerWidth;fx.height=innerHeight;C=C.filter(function(p){p.x+=p.vx;p.y+=p.vy;p.vy+=.45;p.l-=.011;fc.globalAlpha=Math.max(0,p.l);fc.fillStyle=p.c;fc.fillRect(p.x,p.y,p.r,p.r*1.6);return p.l>0});if(C.length)requestAnimationFrame(cf);else cr=0}
+$("ll").onclick=function(){if(st.locked||st.ll||!$("opts").children.length)return;st.ll=true;this.disabled=true;var r=order.indexOf(0),w=shuffle([0,1,2,3].filter(function(i){return i!==r})).slice(0,2);w.forEach(function(i){var b=$("opts").children[i];b.disabled=true;b.style.opacity=.25})};
+var D=[
+["Planet terdekat dan terkecil","Planet batuan",["Satu tahun hanya 88 hari Bumi","Siang sekitar 430°C, malam sekitar -180°C","Hampir tidak punya atmosfer"]],
+["Planet terpanas","Planet batuan",["Atmosfer tebal penuh karbon dioksida (efek rumah kaca)","Suhu permukaan sekitar 465°C","Berputar mundur dan sangat lambat"]],
+["Rumah kita, satu-satunya planet berkehidupan yang diketahui","Planet batuan",["Sekitar 71% permukaannya air","Punya 1 bulan (satelit alami)","Satu tahun sekitar 365 hari"]],
+["Planet Merah","Planet batuan",["Merah karena besi oksida (karat)","Punya Olympus Mons, gunung tertinggi di tata surya","Punya 2 bulan kecil: Phobos dan Deimos"]],
+["Planet terbesar","Raksasa gas",["Muat lebih dari 1.300 Bumi","Bintik Merah Raksasa adalah badai besar","Bulan Ganymede-nya bulan terbesar di tata surya"]],
+["Planet bercincin","Raksasa gas",["Cincin tersusun dari es dan bongkahan batu","Massa jenisnya lebih kecil daripada air","Punya puluhan bulan"]],
+["Planet yang berputar miring","Raksasa es",["Sumbu miring sekitar 98°, seperti menggelinding","Berwarna biru kehijauan karena metana","Satu tahun sekitar 84 tahun Bumi"]],
+["Planet terjauh dari Matahari","Raksasa es",["Angin tercepat, lebih dari 2.000 km/jam","Berwarna biru pekat","Satu tahun sekitar 165 tahun Bumi"]]
+];
+var GL=[
+["Tata surya","Matahari beserta semua benda yang mengorbitnya: 8 planet, bulan, planet kerdil, asteroid, dan komet."],
+["Planet","Benda langit besar yang mengorbit Matahari, bentuknya hampir bulat, dan sudah membersihkan jalur orbitnya."],
+["Orbit","Lintasan sebuah benda langit saat mengelilingi benda lain karena tarikan gravitasi."],
+["Atmosfer","Lapisan gas yang menyelimuti sebuah planet."],
+["Efek rumah kaca","Gas tertentu menjebak panas di atmosfer. Di Bumi ini alami dan perlu, tapi kalau berlebihan menyebabkan pemanasan global."],
+["Satelit alami (bulan)","Benda langit yang mengorbit sebuah planet, misalnya Bulan yang mengorbit Bumi."],
+["Planet kerdil","Seperti Pluto: bulat dan mengorbit Matahari, tapi belum membersihkan jalur orbitnya."],
+["Planet batuan, raksasa gas, raksasa es","Merkurius, Venus, Bumi, Mars berpermukaan padat. Jupiter dan Saturnus raksasa gas. Uranus dan Neptunus raksasa es."]
+];
+$("learn").innerHTML='<div class="in"><span class="badge" style="align-self:flex-start">Zevensta 07</span><h1>Pusat Belajar</h1><p>Baca dulu pengertian dan fakta planet, lalu uji dirimu di misi. Yang paham, peluang emasnya lebih besar!</p><h2>Pengertian dasar</h2><div class="gl">'+GL.map(function(g){return '<div class="gc"><b>'+g[0]+':</b> '+g[1]+'</div>'}).join('')+'</div><h2>Kenali 8 planet</h2>'+P.map(function(p,i){var z=Math.round(p.s*.38);return '<div class="pc"><div class="sp"><i class="mp'+(p.ring?' ring':'')+'" style="width:'+z+'px;height:'+z+'px;background:'+p.c+'"></i></div><div><h3>'+p.n+'</h3><span class="tg">Planet ke-'+(i+1)+'</span><span class="tg">'+D[i][1]+'</span><div style="font-weight:600;margin:2px 0 6px">'+D[i][0]+'</div><ul>'+D[i][2].map(function(f){return '<li>'+f+'</li>'}).join('')+'</ul></div></div>'}).join('')+'</div><div class="bar2"><button class="go alt" id="lback">Kembali</button><button class="go" id="lplay">Aku siap, mulai main!</button></div>';
+function openL(){var l=$("learn");l.classList.remove("hide");l.scrollTop=0}
+$("lb").onclick=openL;$("lb2").onclick=openL;
+$("lback").onclick=function(){$("learn").classList.add("hide")};
+$("lplay").onclick=function(){$("learn").classList.add("hide");begin()};
+$("go").onclick=begin;$("again").onclick=begin;$("next").onclick=next;
+document.addEventListener("keydown",function(e){
+  if(!st||$("start").classList.contains("hide")===false||$("end").classList.contains("hide")===false)return;
+  if(e.key>="1"&&e.key<="4"&&!st.locked)answer(+e.key-1);
+  else if((e.key==="Enter"||e.key===" ")&&st.locked){e.preventDefault();next()}
+});
+var cv=$("stars"),cx=cv.getContext("2d"),S=[];
+function size(){cv.width=innerWidth;cv.height=innerHeight;S=[];for(var i=0;i<110;i++)S.push({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*1.5+.3,p:Math.random()*6})}
+function draw(t){cx.clearRect(0,0,cv.width,cv.height);S.forEach(function(s){cx.globalAlpha=.4+.6*Math.abs(Math.sin(t/900+s.p));cx.fillStyle="#fff";cx.beginPath();cx.arc(s.x,s.y,s.r,0,6.3);cx.fill()});
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches)requestAnimationFrame(draw)}
+addEventListener("resize",size);size();requestAnimationFrame(draw);
+st={locked:false};
+})();
+</script>
+</body>
+</html>
